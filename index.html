@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlamRasa Outbound · Company Profile</title>
+    
+    <!-- FAVICON - tema alam (pohon, gunung, daun) -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232b5e2b'/%3E%3Cstop offset='100%25' stop-color='%234b8b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M20 70 L50 10 L80 70 L60 70 L60 90 L40 90 L40 70 L20 70' /%3E%3Ccircle fill='%23ffb347' cx='50' cy='30' r='8'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232b5e2b'/%3E%3Cstop offset='100%25' stop-color='%234b8b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M20 70 L50 10 L80 70 L60 70 L60 90 L40 90 L40 70 L20 70' /%3E%3Ccircle fill='%23ffb347' cx='50' cy='30' r='8'/%3E%3C/svg%3E">
+    
+    <!-- Font Awesome 5 (ikon) -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <!-- Google Font: Montserrat (modern & natural) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #2d3e2b;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f2f7f0;
+        }
+
+        /* === background alami === */
+        .hero, section {
+            position: relative;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* efek paralaks lembut */
+        }
+
+        /* overlay gelap agar teks mudah terbaca */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 30, 10, 0.45); /* hijau tua transparan */
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 3;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* === hero dengan latar tebing dan kabut === */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop'); /* tebing megah */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            backdrop-filter: blur(2px);
+        }
+
+        /* logo di hero */
+        .logo-wrapper {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(30, 60, 30, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2.5rem;
+            border-radius: 80px;
+            border: 2px solid #ffb347;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .logo-svg {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-shadow: 2px 2px 10px #1a3b1a;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.6);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-weight: 400;
+            background: rgba(30, 60, 30, 0.5);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-top: 1rem;
+        }
+
+        /* === bagian dengan latar hutan & tebing === */
+        .tentang {
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2071&auto=format&fit=crop'); /* hutan lebat */
+        }
+
+        .visi-misi {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop'); /* pegunungan kabut */
+        }
+
+        .paket {
+            background-image: url('https://images.unsplash.com/photo-1486912500284-6f2462ba07ea?q=80&w=2071&auto=format&fit=crop'); /* tebing / panjat */
+        }
+
+        .kontak {
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop'); /* hutan + sungai */
+        }
+
+        /* section umum */
+        section {
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            border-left: 8px solid #ffb347; /* aksen matahari terbit */
+            padding-left: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(30, 50, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            width: 280px;
+            border: 1px solid rgba(210, 180, 140, 0.4);
+            box-shadow: 0 20px 30px -10px rgba(0, 20, 0, 0.5);
+            transition: transform 0.2s;
+            color: #f0f7ea;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(40, 70, 40, 0.8);
+            border-color: #ffb347;
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #ffb347;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* value / visi misi */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,215,140,0.3);
+        }
+
+        .value-item i {
+            font-size: 2.8rem;
+            color: #ffb347;
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* paket harga */
+        .paket-card {
+            background: rgba(0, 30, 10, 0.65);
+            backdrop-filter: blur(6px);
+            border-radius: 28px;
+            padding: 2rem;
+            flex: 1 1 280px;
+            border: 1px solid #b8860b;
+            transition: all 0.25s;
+        }
+
+        .paket-card.featured {
+            background: rgba(50, 70, 30, 0.8);
+            border: 2px solid #ffb347;
+            transform: scale(1.02);
+        }
+
+        .paket-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .paket-card .price {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #f7d96b;
+            margin: 0.8rem 0;
+        }
+
+        .paket-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        .paket-card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed rgba(255,255,200,0.2);
+        }
+
+        .paket-card li i {
+            color: #ffb347;
+            margin-right: 0.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffb347;
+            color: #1e3c1e;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            background: #ffa01e;
+            transform: scale(1.05);
+            color: #0f2a0f;
+        }
+
+        /* kontak form sederhana */
+        .kontak-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: rgba(10, 25, 5, 0.55);
+            backdrop-filter: blur(5px);
+            border-radius: 40px;
+            padding: 3rem;
+            border: 1px solid #9acd32;
+        }
+
+        .info-kontak, .form-kontak {
+            flex: 1 1 300px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-item i {
+            font-size: 2.2rem;
+            background: #2b4f2b;
+            padding: 1rem;
+            border-radius: 50%;
+            border: 2px solid #ffb347;
+        }
+
+        .form-kontak input, .form-kontak textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+            background: rgba(255,255,240,0.9);
+            border: none;
+            border-radius: 40px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #1f3a1f;
+            border: 2px solid transparent;
+        }
+
+        .form-kontak input:focus, .form-kontak textarea:focus {
+            outline: none;
+            border-color: #ffb347;
+            background: #fffff2;
+        }
+
+        .form-kontak textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+
+        footer {
+            background: #1d2f1d;
+            color: #cfdec0;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 3px solid #8b6b3c;
+        }
+
+        /* responsif */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .logo-wrapper {
+                padding: 0.8rem 1.5rem;
+            }
+            .logo-svg {
+                width: 45px;
+                height: 45px;
+            }
+            .logo-text {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* elemen dekoratif alam */
+        .leaf {
+            position: absolute;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 2;
+            color: #e2d96c;
+            font-size: 3rem;
+            rotate: 15deg;
+        }
+
+        /* logo favicon juga tampil di kiri atas tab */
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section: tebing & gunung megah -->
+    <div class="hero">
+        <div class="overlay"></div>
+        <div class="container hero-content">
+            <!-- LOGO UTAMA (muncul besar di hero) -->
+            <div class="logo-wrapper">
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2b5e2b"/>
+                            <stop offset="100%" stop-color="#4b8b4b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- gunung / pohon -->
+                    <path d="M20 70 L50 10 L80 70 L60 70 L60 90 L40 90 L40 70 L20 70" fill="url(#logoGrad)"/>
+                    <!-- matahari / titik api -->
+                    <circle cx="50" cy="30" r="8" fill="#ffb347"/>
+                    <!-- detail daun / bayangan -->
+                    <path d="M45 40 L50 30 L55 40 L50 35 L45 40" fill="#3c6e3c" opacity="0.6"/>
+                </svg>
+                <span class="logo-text">ALAM RASA</span>
+            </div>
+            
+            <h1>OUTBOUND & PETUALANGAN</h1>
+            <p class="tagline">Jelajahi Batasmu di Antara Tebing & Hutan</p>
+            <p style="margin-top: 2rem; font-size: 1.2rem; background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 12px;">
+                <i class="fas fa-mountain"></i>  Tebing karst · Hutan konservasi · Arung jeram  <i class="fas fa-tree"></i>
+            </p>
+            <a href="#paket" class="btn" style="margin-top: 2.5rem; font-size: 1.3rem;">Lihat Petualangan <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </div>
+
+    <!-- Tentang Kami - latar hutan lebat -->
+    <section class="tentang" id="tentang">
+        <div class="overlay"></div>
+        <div class="container">
+            <h2 class="section-title">Tentang Rimba Kami</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; background: rgba(10, 30, 5, 0.6); backdrop-filter: blur(4px); border-radius: 30px; padding: 2rem;">
+                <div style="flex: 1 1 300px;">
+                    <p style="font-size: 1.3rem; font-weight: 300; ">Sejak 2012, kami memfasilitasi pertumbuhan tim dan pribadi melalui kekuatan alam. Bukan sekadar outbound — kami menghubungkan manusia dengan energi tebing, sunyi hutan, dan kemenangan di puncak.</p>
+                    <p style="margin-top: 1.5rem;"><i class="fas fa-leaf" style="color: #ffb347;"></i>  Basecamp: Lereng Gunung Salak, Jawa Barat • Jantung hutan tropis.</p>
+                </div>
+                <div style="flex: 1 1 200px;">
+                    <div style="background: #2b4f2b80; padding: 1.8rem; border-radius: 24px;">
+                        <i class="fas fa-users" style="font-size: 3rem; color:#ffb347"></i>
+                        <h4>10.000+ peserta</h4>
+                        <p>dari perusahaan, sekolah, dan komunitas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card aktivitas alam -->
+            <div class="card-container" style="margin-top: 3rem;">
+                <div class="card">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Panjat Tebing</h3>
+                    <p>Tebing andesit setinggi 40m dengan rute berjenjang. Instruktur berpengalaman & peralatan UIAA.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Hiking & Tracking</h3>
+                    <p>Telusuri hutan pinus, air terjun tersembunyi, dan camping di glade terbuka.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-water"></i>
+                    <h3>River Rafting</h3>
+                    <p>Arung jeram grade II–III di sungai berbatu dengan pemandangan tebing kapur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi Misi dengan latar pegunungan berkabut -->
+    <section class="visi-misi">
+        <div class="overlay"></div>
+        <div class="container">
+            <h2 class="section-title">Jiwa & Tujuan</h2>
+            <div class="value-grid">
+                <div class="value-item">
+                    <i class="fas fa-eye"></i>
+                    <h4>Visi</h4>
+                    <p>Menjadi jembatan antara manusia dan alam liar untuk melahirkan pemimpin tangguh.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h4>Misi</h4>
+                    <p>Menyelenggarakan experiential learning yang aman, berkesan, dan berkelanjutan di ekosistem pegunungan.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h4>Nilai</h4>
+                    <p>Keberanian, kolaborasi, respek pada alam, dan kesederhanaan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paket Outbound (latar tebing terjal) -->
+    <section class="paket" id="paket">
+        <div class="overlay"></div>
+        <div class="container">
+            <h2 class="section-title">Jejak Petualangan</h2>
+            <div class="card-container">
+                <div class="paket-card">
+                    <h3>HALF DAY FOREST</h3>
+                    <div class="price">Rp 185k</div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Flying fox 80m</li>
+                        <li><i class="fas fa-check"></i> Trekking hutan</li>
+                        <li><i class="fas fa-check"></i> Team building games</li>
+                        <li><i class="fas fa-check"></i> Makan siang katering</li>
+                    </ul>
+                    <a href="#" class="btn">Pilih Paket</a>
+                </div>
+                <div class="paket-card featured">
+                    <h3>FULL DAY CLIFF</h3>
+                    <div class="price">Rp 325k</div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Panjat tebing pemula–lanjutan</li>
+                        <li><i class="fas fa-check"></i> Rafting 1,5 jam</li>
+                        <li><i class="fas fa-check"></i> Outbound games + rafting</li>
+                        <li><i class="fas fa-check"></i> Makan siang + buah hutan</li>
+                        <li><i class="fas fa-check"></i> Sertifikat + dokumentasi</li>
+                    </ul>
+                    <a href="#" class="btn">Pilih Paket</a>
+                </div>
+                <div class="paket-card">
+                    <h3>2D1N EXPEDISI</h3>
+                    <div class="price">Rp 675k</div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Summit attack (puncak 1.600 mdpl)</li>
+                        <li><i class="fas fa-check"></i> Camp & api unggun</li>
+                        <li><i class="fas fa-check"></i> Survival class</li>
+                        <li><i class="fas fa-check"></i> Semua perlengkapan + mess</li>
+                    </ul>
+                    <a href="#" class="btn">Pilih Paket</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; background: #1c341c; padding: 0.8rem; border-radius: 60px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                <i class="fas fa-map-signs"></i>  Semua paket sudah termasuk asuransi & guide lokal
+            </p>
+        </div>
+    </section>
+
+    <!-- Kontak & Kolaborasi (hutan + sungai) -->
+    <section class="kontak" id="kontak">
+        <div class="overlay"></div>
+        <div class="container">
+            <h2 class="section-title">Ambil Kapak & Jelajah</h2>
+            <div class="kontak-wrapper">
+                <div class="info-kontak">
+                    <div class="info-item">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <h4>Basecamp Alam Rasa</h4>
+                            <p>Kp. Cikawung, lereng Gunung Halimun, Sukabumi, Jawa Barat 43177</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>荒野 konsultan</h4>
+                            <p>+62 812 8888 2525 (Rama) <br> +62 851 5555 3434 (Dewi)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Surel rimba</h4>
+                            <p>outbound@alamrasa.eo<br>hello@alamrasa.id</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <i class="fab fa-instagram" style="font-size: 2.5rem; margin-right: 1.5rem;"></i>
+                        <i class="fab fa-youtube" style="font-size: 2.5rem; margin-right: 1.5rem;"></i>
+                        <i class="fab fa-whatsapp" style="font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+                <div class="form-kontak">
+                    <h3 style="margin-bottom: 1.5rem;">Tulis pesan (burung merpati)</h3>
+                    <form>
+                        <input type="text" placeholder="Nama lengkap" required>
+                        <input type="email" placeholder="Email / WhatsApp" required>
+                        <textarea rows="4" placeholder="Mau tanya paket / pesan khusus?"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Kirim <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer sederhana -->
+    <footer>
+        <p>© 2025 Alam Rasa Outbound · Berdiri di atas batu, berteduh di bawah rimba.</p>
+        <p style="margin-top: 1rem;">🍃  EO yang tumbuh dari kecintaan pada tebing, hutan, dan gunung.  🍃</p>
+    </footer>
+
+    <!-- efek daun floating (opsional, sedikit hiasan) -->
+    <div class="leaf" style="top: 20%; left: 5%;">🍃</div>
+    <div class="leaf" style="bottom: 15%; right: 3%; rotate: 80deg;">🌿</div>
+    <div class="leaf" style="top: 70%; left: 10%;">🍂</div>
+</body>
+</html>
